@@ -29,8 +29,33 @@ class SpeechBubbleNode:
                 "direction": (["vertical", "horizontal"], {
                     "default": "vertical"
                 }),
+                "text_align": (["center", "left", "right"], {
+                    "default": "center",
+                    "tooltip": "Horizontal text: line alignment. Vertical text: left = top, center = middle, right = bottom of each column."
+                }),
+                "text_rotation": ("FLOAT", {
+                    "default": 0.0,
+                    "min": -360.0,
+                    "max": 360.0,
+                    "step": 1.0,
+                    "tooltip": "Rotate the text in degrees (positive = clockwise). The automatic bubble size follows the rotated text."
+                }),
                 "bubble_type": (["ellipse", "rounded_rect", "thought", "shout"], {
                     "default": "ellipse"
+                }),
+                "bubble_width": ("INT", {
+                    "default": -1,
+                    "min": -1,
+                    "max": 8192,
+                    "step": 1,
+                    "tooltip": "Bubble width in pixels. -1 = automatic (fit the text), 0 = no bubble (text only)."
+                }),
+                "bubble_height": ("INT", {
+                    "default": -1,
+                    "min": -1,
+                    "max": 8192,
+                    "step": 1,
+                    "tooltip": "Bubble height in pixels. -1 = automatic (fit the text), 0 = no bubble (text only)."
                 }),
                 "tail_direction": (["bottom_left", "bottom_right", "top_left", "top_right", "none"], {
                     "default": "bottom_left"
@@ -41,6 +66,13 @@ class SpeechBubbleNode:
                     "max": 3.0,
                     "step": 0.05,
                     "display": "slider"
+                }),
+                "tail_offset": ("INT", {
+                    "default": 0,
+                    "min": -4096,
+                    "max": 4096,
+                    "step": 1,
+                    "tooltip": "Move the tail tip left (negative) or right (positive), in pixels."
                 }),
                 "pos_x": ("FLOAT", {
                     "default": 0.5,
@@ -169,6 +201,11 @@ class SpeechBubbleNode:
         seed: int,
         bubble_opacity: float = 1.0,
         opacity: float = 1.0,
+        bubble_width: int = -1,
+        bubble_height: int = -1,
+        text_rotation: float = 0.0,
+        tail_offset: int = 0,
+        text_align: str = "center",
     ):
         if torch is None:
             raise RuntimeError("PyTorchがインストールされていません。")
@@ -210,6 +247,11 @@ class SpeechBubbleNode:
                 bubble_opacity=bubble_opacity,
                 opacity=opacity,
                 seed=current_seed,
+                bubble_width=bubble_width,
+                bubble_height=bubble_height,
+                text_rotation=text_rotation,
+                tail_offset=tail_offset,
+                text_align=text_align,
             )
 
             # アルファ合成
